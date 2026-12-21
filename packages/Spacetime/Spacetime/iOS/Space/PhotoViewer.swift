@@ -50,7 +50,7 @@ struct PhotoViewer: View {
         .background(Color.black.ignoresSafeArea())
         .environment(\.colorScheme, .dark)
         .navigationTitle(placeName ?? current?.creationDate.map { $0.formatted(date: .abbreviated, time: .omitted) } ?? "")
-        .navigationSubtitle(current?.creationDate.map(Self.subtitle) ?? "")
+        .navigationSubtitle(current?.creationDate.map { Self.subtitle($0) } ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarColorScheme(.dark, for: .navigationBar)
     }
@@ -377,7 +377,7 @@ private struct PhotoInfoPanel: View {
             VStack(alignment: .leading, spacing: 0) {
                 row {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(asset.creationDate.map(Self.date) ?? "No Date").font(.body)
+                        Text(asset.creationDate.map { Self.date($0) } ?? "No Date").font(.body)
                         if let filename = info?.filename {
                             Text(filename).foregroundStyle(.secondary)
                         }

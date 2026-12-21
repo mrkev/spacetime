@@ -112,6 +112,6 @@ nonisolated struct PhotoMetadata: Equatable, Sendable {
     }
 }
 
-private extension String {
+private nonisolated extension String {
     var nilIfEmpty: String? { isEmpty ? nil : self }
 }

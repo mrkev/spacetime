@@ -193,7 +193,6 @@ struct DayPage: View {
         let timed = split.timed
         let columnWidth = width - Timeline.gutter - 8
         let active = activeDraft(items)
-        let dragging = active?.dragging == true
         return ZStack(alignment: .topLeading) {
             // Touch and hold (on the Mac, double-click) empty space to create an event (or paste one); tap
             // it to deselect.
