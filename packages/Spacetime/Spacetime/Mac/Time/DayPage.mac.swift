@@ -187,7 +187,6 @@ struct DayPage: View {
     private func timeline(_ timed: [PositionedItem<TimelineEntry>], items: DayItems?, width: CGFloat) -> some View {
         let columnWidth = width - Timeline.gutter - 8
         let active = activeDraft(items)
-        let dragging = active?.dragging == true
         return ZStack(alignment: .topLeading) {
             // Touch and hold (on the Mac, double-click) empty space to create an event (or paste one); tap
             // it to deselect.
@@ -254,8 +253,6 @@ struct DayPage: View {
         let selected = isSelected(entry.key, items)
         let lifted = active?.key == entry.key && active?.dragging == true
         let draggable = event.canDrag(on: Dates.startOfDay(date))
-        // Unselected events lift after a hold, like Calendar; selected ones move right away.
-        let holdToDrag = lifted ? !(active?.fromSelected ?? false) : !selected
         // While dragging (or saving), show the time it's moving to.
         let start = event.start.addingTimeInterval((range.startMinute - entry.range.startMinute) * 60)
         EventBlock(event: event, height: frame.height, selected: selected, lifted: lifted,

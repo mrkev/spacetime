@@ -324,7 +324,7 @@ struct PhotoInfo {
     static func load(_ asset: PHAsset) async -> PhotoInfo {
         let resources = PHAssetResource.assetResources(for: asset)
         let original = resources.first { $0.type == .photo || $0.type == .video } ?? resources.first
-        var info = PhotoInfo(filename: original.map { ($0.originalFilename as NSString).deletingPathExtension },
+        var info = PhotoInfo(filename: original?.filename.map { ($0 as NSString).deletingPathExtension },
                              dimensions: "")
         var bytes: Int?
         if asset.mediaType == .image {

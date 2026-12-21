@@ -1,3 +1,4 @@
+#if os(iOS)
 import CoreGraphics
 import Testing
 @testable import Spacetime
@@ -33,3 +34,4 @@ struct PhotoZoomTests {
         #expect(left.offset == CGSize(width: -200, height: 0))
     }
 }
+#endif
